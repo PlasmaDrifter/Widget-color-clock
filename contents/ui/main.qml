@@ -162,7 +162,7 @@ PlasmoidItem {
                         right: parent.right
                         bottom: parent.bottom
                     }
-                    y: (calendarView.viewHeader ? calendarView.viewHeader.height : 0)
+                    y: (calendarView && "viewHeader" in calendarView && calendarView.viewHeader ? calendarView.viewHeader.height : 0)
                     height: parent.height - y
                     hoverEnabled: true
                 }

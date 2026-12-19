@@ -9,14 +9,23 @@ KCM.SimpleKCM {
     id: root
 
     property alias cfg_useCustomColor: useCustomColorCheckbox.checked
+    property bool cfg_useCustomColorDefault
     property alias cfg_fontColor: fontColorButton.color
+    property color cfg_fontColorDefault
     property alias cfg_useCustomFont: useCustomFontCheckbox.checked
+    property bool cfg_useCustomFontDefault
     property string cfg_fontFamily
+    property string cfg_fontFamilyDefault
     property alias cfg_fontBold: fontBoldCheckbox.checked
+    property bool cfg_fontBoldDefault
     property alias cfg_fontItalic: fontItalicCheckbox.checked
+    property bool cfg_fontItalicDefault
     property alias cfg_timeFontSize: timeFontSizeSpinBox.value
+    property int cfg_timeFontSizeDefault
     property alias cfg_dateFontSize: dateFontSizeSpinBox.value
+    property int cfg_dateFontSizeDefault
     property alias cfg_spacing: spacingSpinBox.value
+    property int cfg_spacingDefault
 
     Kirigami.FormLayout {
         CheckBox {
@@ -95,7 +104,8 @@ KCM.SimpleKCM {
                 if (text.startsWith("Default")) {
                     return 0;
                 }
-                return parseInt(text);
+                var parsed = parseInt(text, 10);
+                return isNaN(parsed) ? value : parsed;
             }
         }
 
@@ -115,7 +125,8 @@ KCM.SimpleKCM {
                 if (text.startsWith("Default")) {
                     return 0;
                 }
-                return parseInt(text);
+                var parsed = parseInt(text, 10);
+                return isNaN(parsed) ? value : parsed;
             }
         }
 
@@ -129,7 +140,8 @@ KCM.SimpleKCM {
                 return value + " px";
             }
             valueFromText: function(text, locale) {
-                return parseInt(text);
+                var parsed = parseInt(text, 10);
+                return isNaN(parsed) ? value : parsed;
             }
         }
     }
